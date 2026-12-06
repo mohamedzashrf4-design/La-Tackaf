@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0f1f">
+<title>لا تخف</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--tx:#e9edf7;--mut:#9aa6c4;--ac:#6cc3b5;--gold:#e8cf94;--red:#e58a8a;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.1);color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{font-family:Cairo,"Segoe UI",Tahoma,sans-serif;color:var(--tx);background:#0a0f1f;line-height:1.7;padding-top:env(safe-area-inset-top,0)}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(900px 520px at 85% -10%,#2a3a7a66,transparent),radial-gradient(700px 520px at 0% 105%,#1b6b6a45,transparent),linear-gradient(#0a0f1f,#0e1630)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 10% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 70%,#fff9,transparent),radial-gradient(1.5px 1.5px at 55% 15%,#fff,transparent),radial-gradient(1px 1px at 75% 45%,#fff9,transparent),radial-gradient(1.2px 1.2px at 90% 80%,#fff,transparent),radial-gradient(1px 1px at 20% 90%,#fff8,transparent),radial-gradient(1px 1px at 65% 88%,#fff8,transparent),radial-gradient(1.3px 1.3px at 42% 40%,#fff9,transparent),radial-gradient(1px 1px at 5% 55%,#fff8,transparent),radial-gradient(1.2px 1.2px at 95% 25%,#fff,transparent);animation:tw 6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.45}to{opacity:1}}
+.moon{position:absolute;top:5%;left:9%;width:64px;filter:drop-shadow(0 0 18px #e8cf9466);opacity:.9}
+.app{max-width:480px;margin:auto;padding:22px 18px 110px}
+h1{font-size:1.5rem;font-weight:800}
+.sub{color:var(--mut);font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px;backdrop-filter:blur(8px)}
+.hero{text-align:center;padding:26px 18px}
+.big{font-size:5rem;font-weight:800;line-height:1;color:var(--ac)}
+.verse{font-family:Amiri,"Traditional Arabic",serif;font-size:1.35rem;line-height:2;color:var(--gold);text-align:center}
+.ref{font-size:.8rem;color:var(--mut);text-align:center;font-family:Cairo,sans-serif}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:600 1rem Cairo,sans-serif;background:var(--ac);color:#06201c;cursor:pointer;margin-top:12px}
+.btn.g{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.btn.r{background:transparent;color:var(--red);border:1px solid #e58a8a55}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:999px;padding:9px 15px;font:600 .92rem Cairo,sans-serif;cursor:pointer}
+.chip.on{background:var(--ac);color:#06201c;border-color:var(--ac)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--ac)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:6px;padding:8px 14px calc(8px + env(safe-area-inset-bottom,0));background:rgba(10,15,31,.85);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.tab{flex:1;max-width:150px;border:0;background:none;color:var(--mut);font:600 .9rem Cairo,sans-serif;padding:8px;border-radius:12px;cursor:pointer}
+.tab.on{color:var(--ac);background:var(--card)}
+.ov{position:fixed;inset:0;z-index:20;display:none;overflow:auto;background:rgba(6,9,20,.94);backdrop-filter:blur(8px)}
+.ov.on{display:block}
+.sheet{max-width:480px;margin:auto;padding:28px 20px calc(30px + env(safe-area-inset-bottom,0))}
+.q{font-size:1.25rem;font-weight:800;margin:18px 0 6px}
+.opt{text-align:right}
+.ring{width:170px;height:170px;margin:26px auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#6cc3b544,#6cc3b50d 70%);border:2px solid #6cc3b588;animation:br 10s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(.65)}40%{transform:scale(1)}}
+.tm{font-size:2.4rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.ck{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ck b{width:22px;height:22px;border:2px solid var(--mut);border-radius:7px;display:grid;place-items:center;flex:none;font-size:.8rem}
+.ck.on b{background:var(--ac);border-color:var(--ac);color:#06201c}
+.ck.on span{color:var(--mut);text-decoration:line-through}
+.pg{display:none}.pg.on{display:block}
+.num{font-size:1.7rem;font-weight:800;color:var(--ac)}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px;text-align:center}
+.grid div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px}
+@media (prefers-reduced-motion:reduce){.stars,.ring{animation:none}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="stars"></div>
+<svg class="moon" viewBox="0 0 100 100"><path d="M62 8a42 42 0 1 0 30 70A36 36 0 0 1 62 8z" fill="#e8cf94"/></svg></div>
+<div class="app">
+ <section id="home" class="pg on"></section>
+ <section id="stats" class="pg"></section>
+ <section id="set" class="pg"></section>
+</div>
+<nav>
+ <button class="tab on" data-p="home" onclick="go('home')">الرئيسية</button>
+ <button class="tab" data-p="stats" onclick="go('stats')">إحصائياتي</button>
+ <button class="tab" data-p="set" onclick="go('set')">الإعدادات</button>
+</nav>
+<div id="ov" class="ov" role="dialog" aria-modal="true"></div>
+
+<script>
+const K='la_takhaf_v1',DAY=864e5;
+let S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+S=S||{start:Date.now(),done:false,level:0,base:1.5,planStart:Date.now(),ev:[],best:0};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s),ov=$('#ov');
+let tm=null,bt=null;
+
+const V=[
+['وَلَا تَيْأَسُوا مِن رَّوْحِ اللَّهِ','يوسف ٨٧'],
+['قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ','الزمر ٥٣'],
+['وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا','الطلاق ٢'],
+['قُل لِّلْمُؤْمِنِينَ يَغُضُّوا مِنْ أَبْصَارِهِمْ وَيَحْفَظُوا فُرُوجَهُمْ ۚ ذَٰلِكَ أَزْكَىٰ لَهُمْ','النور ٣٠'],
+['أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ','الرعد ٢٨'],
+['إِنَّ اللَّهَ يُحِبُّ التَّوَّابِينَ وَيُحِبُّ الْمُتَطَهِّرِينَ','البقرة ٢٢٢'],
+['فَإِنَّ مَعَ الْعُسْرِ يُسْرًا','الشرح ٥'],
+['وَيُرِيدُ اللَّهُ أَن يُخَفِّفَ عَنكُمْ ۚ وَخُلِقَ الْإِنسَانُ ضَعِيفًا','النساء ٢٨'],
+['لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا','البقرة ٢٨٦'],
+['إِنَّ الْحَسَنَاتِ يُذْهِبْنَ السَّيِّئَاتِ','هود ١١٤'],
+['وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا','العنكبوت ٦٩'],
+['وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنتُمُ الْأَعْلَوْنَ','آل عمران ١٣٩']];
+const M=['التغيير بيحصل بالتدريج، وكل يوم أحسن من أمس يكفي.','الرغبة موجة؛ بتعلى وبتنزل خلال دقايق. اركبها ومتغرقش فيها.','النكسة مش نهاية الطريق، دي معلومة جديدة عن المحفز.','إنت أقوى من لحظة ضعف.','كل مرة بتقاوم فيها بتقوّي العضلة دي.','مش مطلوب تبقى مثالي، المطلوب تكمّل.','غيّر مكانك فورًا؛ الجسم أسرع من الفكرة.','لما تتوتر، اتحرك. المشي أحسن من الفكرة الساكتة.','فرق صغير كل أسبوع يبقى فرق كبير بعد شهر.','قارن نفسك بأسبوعك اللي فات، مش بحد تاني.'];
+const TR=['توتر','زعل','ملل','وحدة','سهر','موبايل أو محتوى','حاجة تانية'];
+const PL=['صدقة ولو صغيرة','٣٠ تمرين ضغط','ركعتان لله','صفحة من القرآن','استغفار ١٠٠ مرة','مشي ٢٠ دقيقة'];
+const ALT=['قوم من مكانك وسيب الأوضة','اغسل وشك بميّة','امشي ١٠ دقايق بره','اعمل ٢٠ تمرين ضغط','كلّم حد أو ابعت رسالة','ابعد الموبايل عنك'];
+const LV=['خفيف','متوسط','مرتفع'];
+const LT=['الوضع تحت السيطرة، والتركيز هيبقى على الوقاية وفهم المحفزات.','محتاج خطة منتظمة وبدائل جاهزة وقت التوتر، وتقليل تدريجي كل أسبوع.','الخطة هتبقى أبطأ وأرحم. ومهم جدًا تتكلم مع حد موثوق أو مختص نفسي، ده مش عيب أبدًا.'];
+const dn=()=>Math.floor((Date.now()-S.start)/DAY);
+const dv=(o=0)=>V[(Math.floor(Date.now()/DAY)+o)%V.length];
+const verse=v=>`<div class="verse">﴿ ${v[0]} ﴾</div><div class="ref">${v[1]}</div>`;
+const wk=()=>Math.floor((Date.now()-S.planStart)/(7*DAY));
+const goal=()=>Math.max(0,Math.ceil(S.base*(1-.25*wk())));
+const wslips=()=>S.ev.filter(e=>e.type=='slip'&&Date.now()-e.t<7*DAY).length;
+const best=()=>Math.max(S.best,dn());
+
+function go(p){document.querySelectorAll('.pg').forEach(x=>x.classList.toggle('on',x.id==p));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.p==p));render()}
+function openOv(h){ov.innerHTML='<div class="sheet">'+h+'</div>';ov.classList.add('on');ov.scrollTop=0}
+function closeOv(){ov.classList.remove('on');ov.innerHTML='';clearInterval(tm);clearTimeout(bt);render()}
+
+function render(){
+ const g=goal(),w=wslips(),pct=g?Math.min(100,w/g*100):(w?100:0);
+ $('#home').innerHTML=`
+ <div class="row"><div><h1>لا تخف</h1><div class="sub">خطوة صغيرة كل يوم</div></div></div>
+ <div class="card hero"><div class="sub">أيام بدون عادة</div><div class="big">${dn()}</div><div class="sub">${Math.floor((Date.now()-S.start)/36e5)%24} ساعة</div></div>
+ <div class="card"><div class="row"><b>هدف الأسبوع ده</b><span class="sub">${g?'مش أكتر من '+g:'صفر مرات'} · حصل ${w}</span></div><div class="bar"><i style="width:${pct}%;background:${w>g?'var(--red)':'var(--ac)'}"></i></div><div class="sub" style="margin-top:8px">التقليل بيحصل تدريجيًا، مش مرة واحدة.</div></div>
+ <div class="card">${verse(dv())}</div>
+ <div class="card sub" style="color:var(--tx);text-align:center">${M[Math.floor(Date.now()/DAY)%M.length]}</div>
+ <button class="btn" onclick="sos()">أنا محتاج مساعدة دلوقتي</button>
+ <button class="btn r" onclick="slip()">حصلت نكسة</button>`;
+ const ev=S.ev,days=[];
+ for(let i=13;i>=0;i--){const d=new Date(Date.now()-i*DAY).toDateString();days.push({d:new Date(Date.now()-i*DAY).getDate(),w:ev.filter(e=>e.type=='win'&&new Date(e.t).toDateString()==d).length,s:ev.filter(e=>e.type=='slip'&&new Date(e.t).toDateString()==d).length})}
+ const mx=Math.max(1,...days.map(x=>x.w+x.s));
+ let sv='<svg viewBox="0 0 322 130" width="100%" role="img" aria-label="آخر ١٤ يوم">';
+ days.forEach((x,i)=>{const X=i*23+4,hw=x.w/mx*90,hs=x.s/mx*90;sv+=`<rect x="${X}" y="${100-hw}" width="16" height="${hw}" rx="4" fill="#6cc3b5"/><rect x="${X}" y="${100-hw-hs}" width="16" height="${hs}" rx="4" fill="#e58a8a"/><text x="${X+8}" y="120" font-size="9" fill="#9aa6c4" text-anchor="middle">${x.d}</text>`});sv+='</svg>';
+ const tc={};ev.filter(e=>e.trig).forEach(e=>tc[e.trig]=(tc[e.trig]||0)+1);
+ const tl=Object.entries(tc).sort((a,b)=>b[1]-a[1]),tmx=tl.length?tl[0][1]:1;
+ const wins=ev.filter(e=>e.type=='win').length,sl=ev.filter(e=>e.type=='slip').length;
+ $('#stats').innerHTML=`<h1>إحصائياتي</h1><div class="sub">مستواك: ${LV[S.level]}</div>
+ <div class="grid"><div><div class="num">${dn()}</div><div class="sub">الحالي</div></div><div><div class="num">${best()}</div><div class="sub">أطول فترة</div></div><div><div class="num">${wins}</div><div class="sub">مرات قاومت</div></div></div>
+ <div class="card"><b>آخر ١٤ يوم</b><div class="sub">أخضر: قاومت · أحمر: نكسة</div>${sv}</div>
+ <div class="card"><b>أكتر المحفزات</b>${tl.length?tl.map(([k,v])=>`<div style="margin-top:10px"><div class="row"><span>${k}</span><span class="sub">${v}</span></div><div class="bar"><i style="width:${v/tmx*100}%"></i></div></div>`).join(''):'<div class="sub" style="margin-top:8px">لسه مفيش بيانات. سجّل محفزاتك وقت المقاومة.</div>'}</div>
+ <div class="card sub">نكسات: ${sl} · الأسبوع رقم ${wk()+1} من الخطة</div>`;
+ $('#set').innerHTML=`<h1>الإعدادات</h1>
+ <div class="card"><b>مستواك الحالي: ${LV[S.level]}</b><div class="sub">${LT[S.level]}</div><button class="btn g" onclick="intro()">إعادة اختبار المستوى</button></div>
+ <div class="card"><b>عن التطبيق</b><div class="sub" style="margin-top:6px">لا تخف: رفيق يساعدك تقلل العادة تدريجيًا، بالتنفس والبدائل والمتابعة. بياناتك محفوظة على جهازك فقط ومبتتبعتش لأي مكان.</div>
+ <div style="margin-top:12px;text-align:center"><div class="sub">فكرة وتنفيذ</div><div style="font-weight:800">محمد أشرف حسين عبد المجيد</div><div class="sub">بمساعدة Claude</div></div></div>
+ <div class="card sub">التطبيق أداة مساعدة وليس بديلًا عن مختص. لو حاسس إن الموضوع بيعطل حياتك أو بيضايقك جدًا، كلّم حد موثوق أو مختص نفسي.</div>
+ <button class="btn r" id="rs" onclick="reset()">مسح كل البيانات</button>`;
+}
+
+function reset(){const b=$('#rs');if(b.dataset.s){try{localStorage.removeItem(K)}catch(e){}location.reload()}else{b.dataset.s=1;b.textContent='اضغط تاني للتأكيد'}}
+
+const Q=[['بتحصل العادة السرية كل قد إيه؟',['أقل من مرة في الأسبوع','١-٢ مرة في الأسبوع','٣-٥ مرات في الأسبوع','كل يوم أو أكتر']],
+['بتشوف محتوى إباحي كل قد إيه؟',['مبشوفش تقريبًا','مرة في الأسبوع','كذا مرة في الأسبوع','كل يوم']],
+['لما الرغبة تيجي، قدرتك تتحكم فيها؟',['بتحكم غالبًا','أحيانًا','نادرًا','مبقدرش']],
+['حاولت تبطل قبل كده ورجعت؟',['مجربتش','مرة','كذا مرة','كل مرة']],
+['بتأثر على نومك أو شغلك أو دراستك؟',['لا','شوية','كتير','جدًا']],
+['بتلجأ لها لما تتوتر أو تزعل؟',['لا','أحيانًا','غالبًا','دايمًا']]];
+let A=[];
+function intro(){A=[];openOv(`<h1 style="margin-top:30px">لا تخف</h1>${verse(V[7])}<div class="card sub" style="color:var(--tx)">الإنسان مبيقطعش عادة مرة واحدة، لكن بيقلل شوية شوية. هنسألك ٦ أسئلة نحدد بيها مستواك ونظبط الخطة عليك. إجاباتك بتفضل على جهازك.</div><button class="btn" onclick="ask(0)">ابدأ الأسئلة</button>`)}
+function ask(i){openOv(`<div class="sub">سؤال ${i+1} من ${Q.length}</div><div class="bar"><i style="width:${(i+1)/Q.length*100}%"></i></div><div class="q">${Q[i][0]}</div>${Q[i][1].map((o,k)=>`<button class="btn g opt" onclick="ans(${i},${k})">${o}</button>`).join('')}`)}
+function ans(i,k){A[i]=k;i<Q.length-1?ask(i+1):fin()}
+function fin(){const sc=A.reduce((a,b)=>a+b,0);S.level=sc<=5?0:sc<=11?1:2;S.base=[.5,1.5,4,7][A[0]];S.planStart=Date.now();S.done=true;save();
+ openOv(`<div class="sub" style="margin-top:24px">مستواك</div><h1 style="font-size:2.2rem;color:var(--ac)">${LV[S.level]}</h1><div class="card">${LT[S.level]}</div><div class="card"><b>خطتك</b><div class="sub" style="margin-top:6px">هدفك الأسبوع ده: ${goal()?'مش أكتر من '+goal()+' مرات':'صفر مرات'}، وبننزل الهدف ٢٥٪ كل أسبوع. أي نكسة بتتسجل وتكمّل منها.</div></div><div class="card">${verse(V[8])}</div><button class="btn" onclick="closeOv()">يلا نبدأ</button>`)}
+
+function rec(type,trig,pl){if(type=='slip'){S.best=Math.max(S.best,dn());S.start=Date.now()}S.ev.push({t:Date.now(),type,trig,pl});save()}
+function picker(title,sub,cb){window._cb=cb;openOv(`<h1 style="margin-top:20px;font-size:1.3rem">${title}</h1><div class="sub">${sub}</div><div class="chips">${TR.map((t,i)=>`<button class="chip" onclick="window._cb(${i})">${t}</button>`).join('')}</div><button class="btn g" onclick="window._cb(-1)">تخطي</button>`)}
+
+function sos(){
+ let end=Date.now()+9e5,ph=0;
+ openOv(`<div class="tm" id="t">15:00</div><div class="sub" style="text-align:center">الرغبة بتوصل ذروتها وتنزل خلال دقايق</div><div class="ring"><b id="b" style="font-size:1.2rem">شهيق</b></div>
+ <div class="card">${ALT.map((a,i)=>`<div class="ck" onclick="this.classList.toggle('on');this.firstElementChild.textContent=this.classList.contains('on')?'✓':''"><b></b><span>${a}</span></div>`).join('')}</div>
+ <div class="card">${verse(dv(3))}</div>
+ <button class="btn" onclick="won()">عدّت، قاومت ✓</button><button class="btn r" onclick="slip()">وقعت</button><button class="btn g" onclick="closeOv()">إغلاق</button>`);
+ tm=setInterval(()=>{const r=Math.max(0,end-Date.now()),e=$('#t');if(!e)return;e.textContent=String(Math.floor(r/6e4)).padStart(2,'0')+':'+String(Math.floor(r/1e3)%60).padStart(2,'0');if(!r){clearInterval(tm);e.textContent='عدّت الموجة 🌙'}},500);
+ (function br(){const e=$('#b');if(!e)return;e.textContent=ph?'زفير':'شهيق';bt=setTimeout(br,ph?6000:4000);ph^=1})();
+}
+function won(){clearInterval(tm);clearTimeout(bt);picker('برافو عليك','إيه اللي كان محركك؟ (علشان نفهم المحفزات)',i=>{rec('win',i<0?null:TR[i]);openOv(`<div style="text-align:center;margin-top:50px"><h1 style="color:var(--ac)">إنت أقوى من الرغبة</h1><div class="sub">كل مقاومة بتخليك أسهل في المرة الجاية.</div></div><div class="card">${verse(V[6])}</div><button class="btn" onclick="closeOv()">تمام</button>`)})}
+function slip(){clearInterval(tm);clearTimeout(bt);picker('حصلت نكسة، ومفيش مشكلة','إيه اللي سبقها؟ التسجيل بيساعدك تتجنبها المرة الجاية.',i=>{const tr=i<0?null:TR[i];
+ openOv(`<h1 style="margin-top:20px;font-size:1.3rem">التزام بنّاء بعد النكسة</h1><div class="sub">مش عقاب ولا جلد للذات، لكن حاجة نافعة تصلّح بيها وتبدأ من جديد. اختار واحدة:</div><div class="chips">${PL.map((p,k)=>`<button class="chip" onclick="fn(${k},${i})">${p}</button>`).join('')}</div><div class="card">${verse(V[1])}</div>`)})}
+function fn(k,i){rec('slip',i<0?null:TR[i],PL[k]);openOv(`<div style="text-align:center;margin-top:50px"><h1 style="color:var(--ac)">ابدأ من جديد</h1><div class="sub">العدّاد اتصفّر، وخبرتك بتزيد. نفّذ التزامك: ${PL[k]}.</div></div><div class="card">${verse(V[9])}</div><button class="btn" onclick="closeOv()">يلا نكمّل</button>`)}
+
+render();if(!S.done)intro();
+</script>
+</body>
+</html>
